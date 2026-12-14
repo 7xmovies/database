@@ -83,10 +83,6 @@ on:
         default: false
         type: boolean
 
-  # Scheduled automatic run: runs daily at 02:00 UTC
-  schedule:
-    - cron: '0 2 * * *'
-
 permissions:
   contents: write
 

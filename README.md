@@ -10,7 +10,7 @@ A high-performance, two-tier partitioned JSON database, automated scraping engin
 7xmovies/database/
 ├── .github/
 │   └── workflows/
-│       ├── scraper.yml             # Automated batch scraper & database sync (daily / on-demand)
+│       ├── scraper.yml             # Batch scraper & database sync (manual trigger only)
 │       └── backfill-tmdb.yml       # One-click workflow to backfill TMDB IDs for existing records
 ├── scripts/
 │   ├── bulk-scraper.js             # Core scraper engine (multi-worker concurrency, auto-resume)
@@ -146,8 +146,7 @@ Every scraped post automatically queries **The Movie Database (TMDB)** using `sc
 This repository includes two GitHub Actions workflows:
 
 ### 1. `scraper.yml` — Batch Movie Scraper & Database Sync
-- **Scheduled**: Runs automatically every day at 02:00 UTC.
-- **On-Demand**: Go to **Actions** $\rightarrow$ **Batch Movie Scraper & Database Sync** $\rightarrow$ **Run workflow**.
+- **Trigger**: Manual only (`workflow_dispatch`). Go to **Actions** $\rightarrow$ **Batch Movie Scraper & Database Sync** $\rightarrow$ **Run workflow**.
 - **Inputs**:
   - `source`: `all`, `vegamovies`, `rogmovies`, `xprimehub`, or `homepage` (homepage-only feed update).
   - `mode`: `auto` (increments from `scraper-history.json`) or `custom` (specific page ranges).
